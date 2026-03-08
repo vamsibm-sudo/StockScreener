@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroCapClub Stock Screener</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>📊 MicroCapClub Stock Screener</h1>
+            <p>Advanced filtering for 1700+ micro-cap stocks</p>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+            <div class="filters-header">
+                <h2>Filters</h2>
+                <button class="btn-reset" onclick="resetFilters()">Reset All</button>
+            </div>
+
+            <!-- Section Filter -->
+            <div class="filter-group">
+                <label for="section-select">Region / Sector</label>
+                <select id="section-select" onchange="applyFilters()">
+                    <option value="all">All Sections</option>
+                </select>
+            </div>
+
+            <!-- Search -->
+            <div class="filter-group">
+                <label for="search-input">Search Ticker</label>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="e.g., AAPL, TSLA"
+                    onkeyup="applyFilters()"
+                >
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-group">
+                <label for="price-min">Price Range</label>
+                <div class="range-inputs">
+                    <input 
+                        type="number" 
+                        id="price-min" 
+                        placeholder="Min" 
+                        step="0.1"
+                        onchange="applyFilters()"
+                    >
+                    <input 
+                        type="number" 
+                        id="price-max" 
+                        placeholder="Max"
+                        step="0.1" 
+                        onchange="applyFilters()"
+                    >
+                </div>
+                <input 
+                    type="range" 
+                    id="price-slider-min" 
+                    min="0" 
+                    max="1000" 
+                    step="10"
+                    onchange="applyFilters()"
+                >
+            </div>
+
+            <!-- Market Cap Range -->
+            <div class="filter-group">
+                <label for="marketcap-min">Market Cap (M)</label>
+                <div class="range-inputs">
+                    <input 
+                        type="number" 
+                        id="marketcap-min" 
+                        placeholder="Min"
+                        onchange="applyFilters()"
+                    >
+                    <input 
+                        type="number" 
+                        id="marketcap-max" 
+                        placeholder="Max"
+                        onchange="applyFilters()"
+                    >
+                </div>
+            </div>
+
+            <!-- PE Ratio Range -->
+            <div class="filter-group">
+                <label for="pe-min">P/E Ratio</label>
+                <div class="range-inputs">
+                    <input 
+                        type="number" 
+                        id="pe-min" 
+                        placeholder="Min"
+                        step="0.1"
+                        onchange="applyFilters()"
+                    >
+                    <input 
+                        type="number" 
+                        id="pe-max" 
+                        placeholder="Max"
+                        step="0.1"
+                        onchange="applyFilters()"
+                    >
+                </div>
+            </div>
+
+            <!-- P/B Ratio Range -->
+            <div class="filter-group">
+                <label for="pb-min">P/B Ratio</label>
+                <div class="range-inputs">
+                    <input 
+                        type="number" 
+                        id="pb-min" 
+                        placeholder="Min"
+                        step="0.1"
+                        onchange="applyFilters()"
+                    >
+                    <input 
+                        type="number" 
+                        id="pb-max" 
+                        placeholder="Max"
+                        step="0.1"
+                        onchange="applyFilters()"
+                    >
+                </div>
+            </div>
+
+            <!-- Sort -->
+            <div class="filter-group">
+                <label for="sort-select">Sort By</label>
+                <select id="sort-select" onchange="applyFilters()">
+                    <option value="ticker">Ticker (A-Z)</option>
+                    <option value="price-asc">Price (Low → High)</option>
+                    <option value="price-desc">Price (High → Low)</option>
+                    <option value="marketcap-asc">Market Cap (Low → High)</option>
+                    <option value="marketcap-desc">Market Cap (High → Low)</option>
+                    <option value="pe-asc">P/E Ratio (Low → High)</option>
+                    <option value="pe-desc">P/E Ratio (High → Low)</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Results Header -->
+            <div class="results-header">
+                <h2>Results: <span id="result-count">0</span> stocks</h2>
+                <div class="view-options">
+                    <button class="btn-view active" onclick="setView('table')">📊 Table</button>
+                    <button class="btn-view" onclick="setView('cards')">🗂️ Cards</button>
+                </div>
+            </div>
+
+            <!-- Table View -->
+            <div id="table-view" class="view-container active">
+                <div class="table-wrapper">
+                    <table id="stocks-table">
+                        <thead>
+                            <tr>
+                                <!-- Headers will be populated dynamically -->
+                            </tr>
+                        </thead>
+                        <tbody id="stocks-tbody">
+                            <tr><td colspan="100" class="loading">Loading data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Cards View -->
+            <div id="cards-view" class="view-container">
+                <div id="stocks-cards" class="cards-grid"></div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading-indicator" class="loading-indicator hidden"></div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>MicroCapClub Stock Screener | Data from spreadsheet</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
